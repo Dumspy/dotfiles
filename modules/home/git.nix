@@ -44,7 +44,9 @@ in {
         github.user = "dumspy";
         push.autoSetupRemote = true;
         gpg.format = "ssh";
+        gpg.ssh.allowedSignersFile = "${config.home.homeDirectory}/.config/git/allowed_signers";
         commit.gpgSign = true;
+        tag.gpgSign = true;
         core.editor = "nvim";
         init.defaultBranch = "development";
 
@@ -58,5 +60,10 @@ in {
         key = cfg.signingKey;
       };
     };
+
+    # Principals for `git verify-commit` / `git verify-tag`.
+    home.file.".config/git/allowed_signers".text = ''
+      ${cfg.userEmail} ${cfg.signingKey}
+    '';
   };
 }
