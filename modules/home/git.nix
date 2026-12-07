@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }: let
   cfg = config.myModules.home.git;
@@ -19,15 +20,18 @@ in {
       default = "felix.enok.berger@gmail.com";
       description = "Git user email";
     };
-
-    signingKey = lib.mkOption {
-      type = lib.types.str;
-      default = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDHEA0GhkjkbuZGBnjtXSoQ9zpeXPCTTRYvfJX6RniI6";
-      description = "SSH signing key";
-    };
   };
 
   config = lib.mkIf cfg.enable {
+    programs.gpg.enable = true;
+
+    home.packages = [
+      (pkgs.callPackage ../../packages/git-signing-key/package.nix {
+        gnupg = config.programs.gpg.package;
+        git = config.programs.git.package;
+      })
+    ];
+
     programs.git = {
       enable = true;
 
@@ -43,19 +47,21 @@ in {
 
         github.user = "dumspy";
         push.autoSetupRemote = true;
-        gpg.format = "ssh";
-        commit.gpgSign = true;
         core.editor = "nvim";
         init.defaultBranch = "development";
 
-        aliases = {
+        alias = {
           dlog = "-c diff.external=difft log --ext-diff";
           dshow = "-c diff.external=difft show --ext-diff";
           ddiff = "-c diff.external=difft diff";
         };
       };
       signing = {
-        key = cfg.signingKey;
+        format = "openpgp";
+        # Each host has its own key, with the hostname in its UID
+        # ("Name (host) <email>"), so look it up by email alone.
+        key = "<${cfg.userEmail}>";
+        signByDefault = true;
       };
     };
   };
