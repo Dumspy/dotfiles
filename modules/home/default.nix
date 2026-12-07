@@ -7,7 +7,7 @@
     ./fzf.nix
     ./zoxide.nix
     ./direnv.nix
-    ./git.nix
+    ./git
     ./hunk.nix
     ./ghostty.nix
     ./kubectl.nix
