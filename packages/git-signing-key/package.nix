@@ -2,7 +2,6 @@
   writeShellApplication,
   coreutils,
   gawk,
-  gh,
   git,
   gnupg,
   gnused,
@@ -10,7 +9,7 @@
 }:
 writeShellApplication {
   name = "git-signing-key";
-  runtimeInputs = [coreutils gawk gh git gnupg gnused hostname];
+  runtimeInputs = [coreutils gawk git gnupg gnused hostname];
   # Only the tools above are on PATH, so a missing dependency fails the build
   # instead of the first run.
   inheritPath = false;
