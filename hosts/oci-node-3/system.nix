@@ -113,7 +113,7 @@
       set -euo pipefail
       for pv in $(pvs --noheadings -o pv_name --select vg_name=ocivolume); do
         part=$(basename "$(readlink -f "$pv")")
-        disk=$(lsblk -no PKNAME "/dev/$part")
+        disk=$(lsblk -ndo PKNAME "/dev/$part")
         # growpart exits 1 when there is nothing to grow
         growpart "/dev/$disk" "$(cat "/sys/class/block/$part/partition")" || [ $? -eq 1 ]
         pvresize "$pv"
