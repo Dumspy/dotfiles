@@ -15,7 +15,7 @@
   - `/modules/system` → system-level configs (nix-darwin/nixos)
   - `/modules/home` → home-manager configs
   - `/hosts/common` → shared host configuration
-  - `/hosts/<hostname>` → per-host configs (darwin, wsl-devbox, k3s-node, oci-node-*)
+  - `/hosts/<hostname>` → per-host configs (darwin, wsl-devbox, k3s-node, oci-node-3)
   - Agent skills/agents live in the external `dot-agents` repo (consumed as a flake input)
 - **Secrets**: Managed via opnix (1Password CLI integration)
 - **SSH**: WSL uses npiperelay for host SSH agent forwarding
