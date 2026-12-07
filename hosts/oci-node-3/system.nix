@@ -93,21 +93,7 @@
     KUBECONFIG = "$HOME/.kube/config";
   };
 
-  # Firewall
-  networking.firewall.allowedTCPPorts = [22 41641 8888 6443 8472];
-  networking.firewall.allowedUDPPorts = [41641 8472];
-
-  # Tinyproxy
-  services.tinyproxy = {
-    enable = true;
-    settings = {
-      Listen = "0.0.0.0";
-      Port = 8888;
-      Allow = ["10.0.1.0/24"];
-    };
-  };
-
-  # Prevent tinyproxy from restarting during rebuilds
-  # to maintain network connectivity for oci-node-1 and oci-node-2
-  systemd.services.tinyproxy.restartIfChanged = false;
+  # Firewall (6443 and 8472 are opened by the k3s module)
+  networking.firewall.allowedTCPPorts = [22 41641];
+  networking.firewall.allowedUDPPorts = [41641];
 }

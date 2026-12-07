@@ -142,32 +142,6 @@
           ];
         };
 
-        oci-node-1 = mkNixos {
-          name = "oci-node-1";
-          system = "aarch64-linux";
-          specialArgs = {
-            username = "nixos";
-            inherit inputs;
-          };
-          withHomeManager = false;
-          extraModules = [
-            opnix.nixosModules.default
-          ];
-        };
-
-        oci-node-2 = mkNixos {
-          name = "oci-node-2";
-          system = "aarch64-linux";
-          specialArgs = {
-            username = "nixos";
-            inherit inputs;
-          };
-          withHomeManager = false;
-          extraModules = [
-            opnix.nixosModules.default
-          ];
-        };
-
         oci-node-3 = mkNixos {
           name = "oci-node-3";
           system = "aarch64-linux";
@@ -192,8 +166,6 @@
         };
         aarch64-linux = deploy-rs.lib.aarch64-linux.deployChecks {
           nodes = {
-            oci-node-1 = self.deploy.nodes.oci-node-1;
-            oci-node-2 = self.deploy.nodes.oci-node-2;
             oci-node-3 = self.deploy.nodes.oci-node-3;
           };
         };
