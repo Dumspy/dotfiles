@@ -96,32 +96,4 @@
   # Firewall (6443 and 8472 are opened by the k3s module)
   networking.firewall.allowedTCPPorts = [22 41641];
   networking.firewall.allowedUDPPorts = [41641];
-
-  # Grow the root LV and its filesystem into any free space on the boot volume.
-  # Root is XFS on LVM (ocivolume/root on the last partition), which
-  # boot.growPartition and fileSystems."/".autoResize cannot handle.
-  systemd.services.grow-root = {
-    description = "Grow root PV, LV and filesystem to fill the boot volume";
-    wantedBy = ["multi-user.target"];
-    after = ["local-fs.target"];
-    path = [pkgs.cloud-utils.guest pkgs.lvm2.bin pkgs.util-linux pkgs.xfsprogs];
-    serviceConfig = {
-      Type = "oneshot";
-      RemainAfterExit = true;
-    };
-    script = ''
-      set -euo pipefail
-      for pv in $(pvs --noheadings -o pv_name --select vg_name=ocivolume); do
-        part=$(basename "$(readlink -f "$pv")")
-        disk=$(lsblk -no PKNAME "/dev/$part")
-        # growpart exits 1 when there is nothing to grow
-        growpart "/dev/$disk" "$(cat "/sys/class/block/$part/partition")" || [ $? -eq 1 ]
-        pvresize "$pv"
-      done
-      if [ "$(vgs --noheadings --units b --nosuffix -o vg_free ocivolume | tr -d ' ')" -gt 0 ]; then
-        lvextend -l +100%FREE ocivolume/root
-      fi
-      xfs_growfs /
-    '';
-  };
 }
