@@ -20,7 +20,6 @@
     ./agent-config.nix
     ./devenv.nix
     ./pi.nix
-    ./dex.nix
     ./node-hardening.nix
     ./ssh.nix
     ./lazygit.nix
