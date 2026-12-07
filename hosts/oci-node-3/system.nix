@@ -40,7 +40,6 @@
       extraFlags = [
         "--tls-san=10.0.1.215"
         "--tls-san=100.64.54.67"
-        "--node-label=role=database"
         "--disable=traefik"
         "--write-kubeconfig-mode 0644"
       ];
